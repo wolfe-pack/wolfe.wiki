@@ -1,0 +1,2 @@
+* We are staying at the [Crescent Hotel ](http://www.crescenthoteloflondon.com/), a 5 minute walk to the venue.
+* We booked single en suite rooms, but these can be turned in double rooms if needed (they difference in price will likely have to be paid by the workshop participants).
