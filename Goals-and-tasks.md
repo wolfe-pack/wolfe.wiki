@@ -8,5 +8,6 @@
 * Structure Learning 
 * Interactive interface (a la IPython notebook etc.)
 * Continuous Benchmarking
+* Auto-encoders?
 * ...
  
