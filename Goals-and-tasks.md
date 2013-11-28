@@ -11,3 +11,6 @@
 * Auto-encoders?
 * ...
  
+Applications, Datasets, Models
+------------------------------
+* Standard MLN examples from here [here](http://alchemy.cs.washington.edu/mlns/).
