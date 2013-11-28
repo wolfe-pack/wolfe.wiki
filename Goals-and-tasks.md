@@ -1,4 +1,4 @@
-* RDBM-based grounding (maybe clear, belongs to cutting plane algorithm point)
+* RDBMS-based grounding (maybe clear, belongs to cutting plane algorithm point)
 * Advanced Message Passing algorithms (AD3, dual decomposition, MPLP, column generation etc.)
 * Incorporating off-the-shelf (I)LP solvers
 * Structural / Combinatorial Factors (e.g. tree constraint)
