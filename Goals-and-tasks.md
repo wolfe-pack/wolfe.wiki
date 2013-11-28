@@ -6,7 +6,7 @@
 * Sampling Methods
 * Inference and Learning with Expectation Propagation? 
 * Structure Learning 
-* Interactive interface (a la IPython notebook etc.), interactive tutorial (like [here](http://dtai.cs.kuleuven.be/problog/tutorial.html)
+* Interactive interface (a la IPython notebook etc.), interactive tutorial (like [here](http://dtai.cs.kuleuven.be/problog/tutorial.html))
 * Continuous Benchmarking
 * Auto-encoders?
 * ...
