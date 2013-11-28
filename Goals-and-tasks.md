@@ -1,6 +1,3 @@
-Possible Tasks
-================
-
 * Advanced Message Passing algorithms (AD3, dual decomposition, MPLP, column generation etc.)
 * Incorporating off-the-shelf (I)LP solvers
 * Structural / Combinatorial Factors (e.g. tree constraint)
