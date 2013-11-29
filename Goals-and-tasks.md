@@ -9,8 +9,12 @@
 * Structure Learning 
 * Interactive interface (a la IPython notebook etc.), Interactive tutorial (like [here](http://dtai.cs.kuleuven.be/problog/tutorial.html))
 * Continuous Benchmarking
+* Distributed Cloud-Based service?
+* Joint relational tensor/matrix factorization and upstream structured prediction (this is actually the one thing I get the money for that pays this so it would be great if we could think about it)
 * Auto-encoders?
 * ...
+
+Of course not all of these will be feasible during the codefest.
  
 Applications, Datasets, Models
 ------------------------------
