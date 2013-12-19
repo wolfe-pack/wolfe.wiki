@@ -22,3 +22,4 @@ Applications, Datasets, Models
 * Ontology Matching (on Jans Computer ;-)).
 * Ontology Learning (also on Jans Computer). 
 * UCI [datasets] (http://archive.ics.uci.edu/ml/datasets.html).
+* Bio corpora for NER, NEN and RE from [here](http://www2.informatik.hu-berlin.de/~hakenber/links/benchmarks.html)
