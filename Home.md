@@ -5,3 +5,4 @@ Welcome to the Scala PPL Codefest wiki!
 * [[Travel]]
 * [[Schedule]]
 * [[Goals and Tasks]]
+* [[Helpful Stuff]]
