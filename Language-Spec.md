@@ -75,24 +75,20 @@ with reusable terms:
 ```scala
 val persons = set('Anna, 'Bob)
 
+val smokes = isa persons -> bools
+val cancer = isa persons -> bools
+val friends = isa (persons,persons) -> bools
+val weights = isa vectors
+
 val f1 = lambda {
-  val smokes = isa persons -> bools
-  val cancer = isa persons -> bools
   (smokes, cancer) -> sum(persons, p => e('smokingIsBad)*I(smokes(p) |=> cancer(p))))
 }
 
 val f2 = lambda {
-  val smokes = isa persons -> bools
-  val friends = isa (persons,persons) -> bools
   (smokes, friends) -> sum((persons,persons), (p1, p2) => e('peerPressure)*I(friends(p1, p2) |=> (smokes(p1) <=> smokes(p2)))))
 }
 
 val model = lambda {
-  val smokes = isa persons -> bools
-  val cancer = isa persons -> bools
-  val friends = isa (persons, persons) -> bools
-
-  val weights = isa vectors
   (smokes, cancer, friends, weights) -> (f1(smokes,cancer) + f2(smokes,friends)) dot weights
 }
 ```
