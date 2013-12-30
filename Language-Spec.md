@@ -11,6 +11,7 @@ Types can be expressions.
 ## Keywords
 - val
 - lambda/defun
+- memberOf, isA, elemOf, in
 
 ## Constants
 
@@ -21,6 +22,11 @@ Types can be expressions.
 - *set*: union, intersect, size, \
 - e_ or _1_ or |1 (one-hot vector)
 - if-else
+- set: List -> Set
+- ,: List x T -> List
+- ,: T x T -> List[T]
+- ,: Set X Set -> Set
+- I: Bool -> Double
 
 ### Derived Constants
 - min, max, logZ, sample
@@ -43,3 +49,17 @@ Types can be expressions.
 - sets
 - lists
 - symbols
+
+## Example Program
+
+```
+val persons = set('Anna, 'Bob)
+
+val smokes = isa persons -> bools
+val cancer = isa persons -> bools
+val friends = isa (persons, persons) -> bools
+
+val weights = isa vectors
+
+val f1 = sum(persons, p => unit(key('smokingIsBad), I(smokes(p) |=> cancer(p))))
+```
