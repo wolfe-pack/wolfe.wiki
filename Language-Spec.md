@@ -18,18 +18,23 @@ Types can be expressions.
 - *arithematic*: +,-,dot,*,/,
 - *optimization*: argmax
 - *boolean*: and, or, neg
-- *set*: union, intersect, size
+- *set*: union, intersect, size, \
+- e_ or _1_ or |1 (one-hot vector)
 
 ### Derived Constants
 - min, max, logZ
 - map, reduce, filter
 - "learn"
+- sum, prod
+- set_diff
 
 ## Data Types
 - strings
 - ints
 - doubles
 - bools
-- vectors \in R^\inf
+- vectors \in Any^\inf
 - tuples
 - sets
+- lists
+- symbols
