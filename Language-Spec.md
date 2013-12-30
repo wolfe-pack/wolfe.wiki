@@ -72,7 +72,7 @@ val model = lambda {
 ```
 
 with reusable terms:
-```Scala
+```scala
 val persons = set('Anna, 'Bob)
 
 val f1 = lambda {
