@@ -18,7 +18,7 @@ Types can be expressions.
 ### Core Constants
 - *arithematic*: +,-,dot,*,/,
 - *optimization*: argmax
-- *boolean*: and, or, neg
+- *boolean*: and, or, neg, =>
 - *set*: union, intersect, size, \
 - e_ or _1_ or |1 (one-hot vector)
 - if-else
@@ -27,6 +27,7 @@ Types can be expressions.
 - ,: T x T -> List[T]
 - ,: Set X Set -> Set
 - I: Bool -> Double
+- filter (or suchthat): TermSet X -> Bool -> TermSet
 
 ### Derived Constants
 - min, max, logZ, sample
@@ -35,6 +36,7 @@ Types can be expressions.
 - sum, prod
 - set_diff
 - switch/case
+- <=>
 
 ### Macros
 - conditioning: m | x=x1, w=w1 is same as m(_,x1,w1)
@@ -52,14 +54,48 @@ Types can be expressions.
 
 ## Example Program
 
+### MLN Example
 ```
 val persons = set('Anna, 'Bob)
 
-val smokes = isa persons -> bools
-val cancer = isa persons -> bools
-val friends = isa (persons, persons) -> bools
+val model = lambda {
+  val smokes = isa persons -> bools
+  val cancer = isa persons -> bools
+  val friends = isa (persons, persons) -> bools
 
-val weights = isa vectors
+  val weights = isa vectors
 
-val f1 = sum(persons, p => unit(key('smokingIsBad), I(smokes(p) |=> cancer(p))))
+  val f1 = sum(persons, p => e('smokingIsBad)*I(smokes(p) |=> cancer(p))))
+  val f2 = sum((persons,persons), (p1, p2) => e('peerPressure)*I(friends(p1, p2) |=> (smokes(p1) <=> smokes(p2)))))
+  (smokes, cancer, friends, weights) -> (f1 + f2) dot weights
+}
 ```
+
+with reusable terms:
+```
+val persons = set('Anna, 'Bob)
+
+val f1 = lambda {
+  val smokes = isa persons -> bools
+  val cancer = isa persons -> bools
+  (smokes, cancer) -> sum(persons, p => e('smokingIsBad)*I(smokes(p) |=> cancer(p))))
+}
+
+val f2 = lambda {
+  val smokes = isa persons -> bools
+  val friends = isa (persons,persons) -> bools
+  (smokes, friends) -> sum((persons,persons), (p1, p2) => e('peerPressure)*I(friends(p1, p2) |=> (smokes(p1) <=> smokes(p2)))))
+}
+
+val model = lambda {
+  val smokes = isa persons -> bools
+  val cancer = isa persons -> bools
+  val friends = isa (persons, persons) -> bools
+
+  val weights = isa vectors
+  (smokes, cancer, friends, weights) -> (f1(smokes,cancer) + f2(smokes,friends)) dot weights
+}
+```
+
+
+### Chunking Example
