@@ -91,6 +91,9 @@ val f2 = lambda {
 val model = lambda {
   (smokes, cancer, friends, weights) -> (f1(smokes,cancer) + f2(smokes,friends)) dot weights
 }
+
+val best = argmax model | weights <- (0.1, 0.3)
+
 ```
 
 
