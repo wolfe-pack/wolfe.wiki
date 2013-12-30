@@ -55,7 +55,7 @@ Types can be expressions.
 ## Example Program
 
 ### MLN Example
-```
+```scala
 val persons = set('Anna, 'Bob)
 
 val model = lambda {
@@ -72,7 +72,7 @@ val model = lambda {
 ```
 
 with reusable terms:
-```
+```Scala
 val persons = set('Anna, 'Bob)
 
 val f1 = lambda {
