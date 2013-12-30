@@ -36,7 +36,8 @@ Types can be expressions.
 - sum, prod
 - set_diff
 - switch/case
-- <=>
+- <=> (or ===)
+- <~~~ is same as e(_)*I(_)
 
 ### Macros
 - conditioning: m | x=x1, w=w1 is same as m(_,x1,w1)
@@ -58,13 +59,13 @@ Types can be expressions.
 ```scala
 val persons = set('Anna, 'Bob)
 
-val model = lambda {
-  val smokes = isa persons -> bools
-  val cancer = isa persons -> bools
-  val friends = isa (persons, persons) -> bools
+val smokes = isa persons -> bools
+val cancer = isa persons -> bools
+val friends = isa (persons, persons) -> bools
 
-  val weights = isa vectors
+val weights = isa vectors
 
+val model = {
   val f1 = sum(persons, p => e('smokingIsBad)*I(smokes(p) |=> cancer(p))))
   val f2 = sum((persons,persons), (p1, p2) => e('peerPressure)*I(friends(p1, p2) |=> (smokes(p1) <=> smokes(p2)))))
   (smokes, cancer, friends, weights) -> (f1 + f2) dot weights
