@@ -6,3 +6,4 @@ Welcome to the Scala PPL Codefest wiki!
 * [[Schedule]]
 * [[Goals and Tasks]]
 * [[Helpful Stuff]]
+* [[Language Spec]]
