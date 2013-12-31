@@ -107,22 +107,27 @@ best = argmax conditioned @bruteForceMax
 Words = Strings
 Chunks = set("O", "B-VP", "B-NP", "B-PP", "I-VP", "I-NP", "I-PP", "B-SBAR", "I-SBAR", "B-ADJP", "I-ADJP")
 
-param n : ints
-param word : 0 .. n -> Words
-param chunk : 0 .. n -> Words
+param word : Seq(Words)
+param chunk : Seq(Chunks)
 param weights : vectors
 
-fun bias = sum (i : 0 .. n) => e('bias, chunk(i))
-// fun bias(n, chunk) -> vector
-
-fun emission = sum (i : 0 .. n) => e('emission, chunk(i), word(i))
-// fun emission(n, chunk, word) -> vector
-
-fun trans = sum (i: 0 .. n-1) => e('transmission, chunk(i), chunk(i+1))
-// fun trans(n, chunk)
+fun bias = sum (i : chunk.domain) => e('bias, chunk(i))
+fun emission where chunk.domain == word.domain = sum (i : chunk.domain) => e('emission, chunk(i), word(i))
+fun trans = sum (i: 0 .. chunk.length-1) => e('transmission, chunk(i), chunk(i+1))
 
 fun model = (bias + emission + trans) dot weights
-// fun model(n, chunk, word, weights)
 
-fun loss
+Example = Seq(Words),Seq(Chunk)
+fun loss(data: Seq[Example],w: vectors) =
+    sum (d <- data) =>  (max model | word=d_1,weights=w) - (model | word=d_1,chunk=d_2,weights=w)
+fun loss(data: Seq[Example],w: vectors) =
+    sum (d <- data) => {
+      conditioned = model | word=d_1,weights=w
+      (max conditioned) - conditioned | chunk=d_2
+    }
+param data: Seq[Example]
+fun predict = max(chunk st chunk.domain=word.domain -> model)
+fun loss = sum (d <- data) => predict(d_1,_) - model(d_1,d_2,_)
+fun learned = argmin(weights -> loss)
+fun predictor = predict | weights=learned(load("file"))
 ```
