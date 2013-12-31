@@ -90,5 +90,48 @@ val model = (smokes, cancer, friends, weights) -> (f1(smokes,cancer) + f2(smokes
 val best = argmax model | weights <- (0.1, 0.3)
 ```
 
+### Scala version
+```scala
+val persons = set('Anna, 'Bob)
 
+type Smokes = persons -> bools
+type Cancer = persons -> bools
+type Friends = (persons,persons) -> bools
+type Weights = vectors
+
+def f1(s: Smokes, c: Cancer) suchthat (s(_) == c(_)) = sum(persons, p => e('smokingIsBad)*I(s(p) |=> c(p))))
+
+def f2 = (smokes, friends) -> sum((persons,persons), (p1, p2) => e('peerPressure)*I(friends(p1, p2) |=> (smokes(p1) <=> smokes(p2)))))
+
+val model = (smokes, cancer, friends, weights) -> (f1(smokes,cancer) + f2(smokes,friends)) dot weights
+
+val best = argmax model | weights <- (0.1, 0.3)
+```
+
+### Ideal Infix version (Haskell?)
+```haskell
+persons = set('Anna, 'Bob)
+S = persons -> bools
+C = persons -> bools
+F = (persons, persons) -> bools
+param smokes : S
+param cancer : C
+param friends : F
+param weights : vectors
+
+fun f1 = sum (p: persons) => e('smokingIsBad)*I(smokes(p) |=> cancer(p))
+
+fun f2(smokes, friends) = {
+  sum (p1: persons, p2: persons) => e('peerPressure)*I(friends(p1, p2) |=> (smokes(p1) <=> smokes(p2)))
+}
+
+fun model = (f1 + f2) dot weights
+fun model2(smokes, cancer, friends, weights) = (f1(smokes, cancer) + f2(smokes,friends)) dot weights
+
+fun conditioned = model | weights <- (0.1, 0.3)
+
+fun conditioned2(smokes, cancer, friends) = model(smokes, cancer, friends, weights <- (0.4, 0.5))
+
+best = argmax conditioned
+```
 ### Chunking Example
