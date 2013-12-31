@@ -56,23 +56,7 @@ Types can be expressions.
 ## Example Program
 
 ### MLN Example
-```scala
-val persons = set('Anna, 'Bob)
 
-val smokes = isa persons -> bools
-val cancer = isa persons -> bools
-val friends = isa (persons, persons) -> bools
-
-val weights = isa vectors
-
-val model = {
-  val f1 = sum(persons, p => e('smokingIsBad)*I(smokes(p) |=> cancer(p))))
-  val f2 = sum((persons,persons), (p1, p2) => e('peerPressure)*I(friends(p1, p2) |=> (smokes(p1) <=> smokes(p2)))))
-  (smokes, cancer, friends, weights) -> (f1 + f2) dot weights
-}
-```
-
-with reusable terms:
 ```scala
 val persons = set('Anna, 'Bob)
 
@@ -90,25 +74,7 @@ val model = (smokes, cancer, friends, weights) -> (f1(smokes,cancer) + f2(smokes
 val best = argmax model | weights <- (0.1, 0.3)
 ```
 
-### Scala version
-```scala
-val persons = set('Anna, 'Bob)
-
-type Smokes = persons -> bools
-type Cancer = persons -> bools
-type Friends = (persons,persons) -> bools
-type Weights = vectors
-
-def f1(s: Smokes, c: Cancer) suchthat (s(_) == c(_)) = sum(persons, p => e('smokingIsBad)*I(s(p) |=> c(p))))
-
-def f2 = (smokes, friends) -> sum((persons,persons), (p1, p2) => e('peerPressure)*I(friends(p1, p2) |=> (smokes(p1) <=> smokes(p2)))))
-
-val model = (smokes, cancer, friends, weights) -> (f1(smokes,cancer) + f2(smokes,friends)) dot weights
-
-val best = argmax model | weights <- (0.1, 0.3)
-```
-
-### Ideal Infix version (Haskell?)
+### Ideal Infix version
 ```haskell
 persons = set('Anna, 'Bob)
 S = persons -> bools
