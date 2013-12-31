@@ -129,5 +129,5 @@ param data: Seq[Example]
 fun predict = max(chunk st chunk.domain=word.domain -> model)
 fun loss = sum (d <- data) => predict(d_1,_) - model(d_1,d_2,_)
 fun learned = argmin(weights -> loss)
-fun predictor = predict | weights=learned(load("file"))
+fun predictor = predict | weights=learned
 ```
