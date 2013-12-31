@@ -119,19 +119,20 @@ param cancer : C
 param friends : F
 param weights : vectors
 
+fun pred(p:persons, smokes, cancer) = e('smokingIsBad)*I(smokes(p) |=> cancer(p))
 fun f1 = sum (p: persons) => e('smokingIsBad)*I(smokes(p) |=> cancer(p))
+fun f1p = sum (p: persons) => pred(p, _, _)
 
 fun f2(smokes, friends) = {
   sum (p1: persons, p2: persons) => e('peerPressure)*I(friends(p1, p2) |=> (smokes(p1) <=> smokes(p2)))
 }
 
 fun model = (f1 + f2) dot weights
-fun model2(smokes, cancer, friends, weights) = (f1(smokes, cancer) + f2(smokes,friends)) dot weights
+
+fun model2(smokes, cancer, friends, weights) = (f1(_, _) + f2(smokes, _)) dot weights
 
 fun conditioned = model | weights <- (0.1, 0.3)
 
-fun conditioned2(smokes, cancer, friends) = model(smokes, cancer, friends, weights <- (0.4, 0.5))
-
-best = argmax conditioned
+best = argmax conditioned @bruteForceMax
 ```
 ### Chunking Example
