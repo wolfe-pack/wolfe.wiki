@@ -101,4 +101,28 @@ fun conditioned = model | weights <- (0.1, 0.3)
 
 best = argmax conditioned @bruteForceMax
 ```
+
 ### Chunking Example
+```haskell
+Words = Strings
+Chunks = set("O", "B-VP", "B-NP", "B-PP", "I-VP", "I-NP", "I-PP", "B-SBAR", "I-SBAR", "B-ADJP", "I-ADJP")
+
+param n : ints
+param word : 0 .. n -> Words
+param chunk : 0 .. n -> Words
+param weights : vectors
+
+fun bias = sum (i : 0 .. n) => e('bias, chunk(i))
+// fun bias(n, chunk) -> vector
+
+fun emission = sum (i : 0 .. n) => e('emission, chunk(i), word(i))
+// fun emission(n, chunk, word) -> vector
+
+fun trans = sum (i: 0 .. n-1) => e('transmission, chunk(i), chunk(i+1))
+// fun trans(n, chunk)
+
+fun model = (bias + emission + trans) dot weights
+// fun model(n, chunk, word, weights)
+
+fun loss
+```
