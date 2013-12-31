@@ -109,7 +109,7 @@ Chunks = set("O", "B-VP", "B-NP", "B-PP", "I-VP", "I-NP", "I-PP", "B-SBAR", "I-S
 
 param word : Seq(Words)
 param chunk : Seq(Chunks)
-param weights : vectors
+param weights : Vectors
 
 fun bias = sum (i : chunk.domain) => e('bias, chunk(i))
 fun emission where chunk.domain == word.domain = sum (i : chunk.domain) => e('emission, chunk(i), word(i))
@@ -118,7 +118,7 @@ fun trans = sum (i: 0 .. chunk.length-1) => e('transmission, chunk(i), chunk(i+1
 fun model = (bias + emission + trans) dot weights
 
 Example = Seq(Words),Seq(Chunk)
-fun loss(data: Seq[Example],w: vectors) =
+fun loss(data: Seq[Example],w: Vectors) =
     sum (d <- data) =>  (max model | word=d_1,weights=w) - (model | word=d_1,chunk=d_2,weights=w)
 fun loss(data: Seq[Example],w: vectors) =
     sum (d <- data) => {
