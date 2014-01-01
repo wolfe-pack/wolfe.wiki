@@ -187,6 +187,6 @@ predict w x = argmax(\y -> crf(x,y,w)) (hidden x)
 -- Loss, this is generic and can be re-used!
 perceptronLoss trainset model weights space = sum [(max (\y -> model(x,y,weights)) (space x)) - model(x,g,weights) | (x,g) <- trainset] 
 
--- training function, takes a training set and returns a weight
+-- training function, takes a training set and returns a predictor
 train trainset = \x -> predict (argmin (\w -> perceptronLoss trainset crf w hidden) (vectors)) x 
 ```
