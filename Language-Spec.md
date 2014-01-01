@@ -133,3 +133,34 @@ fun loss = sum (d <- data) => predict(d_1,_) - model(d_1,d_2,_)
 fun learned = argmin(weights -> loss)
 fun predictor = predict | weights=learned
 ```
+
+### MLN in Haskell
+```haskell
+-- data type definition
+type Person = String
+data Observed = Observed {friends:: (Person,Person) -> Bool}
+data Hidden = Hidden {smokes::Person -> Bool, cancer::Person -> Bool}
+
+-- data lists 
+persons = ["Anna","Bob"]
+hidden = [Hidden s c | s <- funs(persons,bools), c <- funs(persons,bools)]
+ 
+-- model
+mln(Observed friends, Hidden smokes cancer, weights) =
+   let f1 = sum [ feat([1], ind $ not(smokes(p)) || cancer(p)) | p<-persons ]
+       f2 = sum [ feat([2], ind $ not(friends(p1,p2)) || (smokes(p1) == smokes(p2))) | p1 <- persons, p2 <- persons ]   
+   in dot(f1 + f2,weights)
+
+-- observation
+fr ("Anna","Bob") = True
+fr _ = False 
+
+-- weights
+w = M.fromList [([1],2.0)]
+
+-- inference
+prediction1 = argmax (\y -> mln(Observed fr, y, w)) hidden 
+prediction2 = argmax (\y -> mln(Observed fr, y, w)) [Hidden s c | Hidden s c <- hidden, s("Anna"),c("Anna")]  
+prediction3 = argmax (\y -> mln(Observed fr, y, w)) [y | y <- hidden, smokes(y)("Anna"),cancer(y)("Anna")]  
+```
+
