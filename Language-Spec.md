@@ -191,3 +191,29 @@ perceptronLoss trainset model weights space =
 -- training function, takes a training set and returns a predictor
 train trainset = \x -> predict (argmin (\w -> perceptronLoss trainset crf w hidden) (vectors)) x 
 ```
+
+### CRF in native Scala
+```scala
+
+case class Observed(words:Seq[String], tags:Seq[String]) 
+case class Hidden(chunks:Seq[String])
+def space(x:Observed) = allSeqs(chunkLabels,x.words.length) 
+
+def crf(x:Observed, y:Hidden, w:Vector, weights)  = {
+     val n = x.words.size
+     val f1 = sum { for (i <- 0 until n) yield feat(y.chunk(i)) }  
+     val f2 = sum { for (i <- 0 until n - 1) yield feat(y.chunk(i), y.chunk(i+1)) } 
+     (f1 + f2) dot weights
+} 
+ 
+def loss[X,Y](data:Seq[(X,Y)],model:(X,Y,Vector) => Double,weights:Vector,space:X=>Seq[Y]) = {
+     sum{ for ((x,g) <- data) yield max(hidden(x)) { y => model(x,y,weights)} - model(x,g,weights) }
+} 
+
+def train(data:Seq[(X,Y)]) = argmin(vectors) { w => loss(data,crf,w, space) } 
+
+def predict(x:Observed,w:Weights) = argmax(space(x)) { y => crf(x,y,w) }
+
+def predictor(data:Seq[(X,Y)]) = x:Observed => predict(x,train(data)) 
+
+```
