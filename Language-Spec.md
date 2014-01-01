@@ -143,7 +143,7 @@ data Hidden = Hidden {smokes::Person -> Bool, cancer::Person -> Bool}
 
 -- data lists 
 persons = ["Anna","Bob"]
-hidden = [Hidden s c | s <- funs(persons,bools), c <- funs(persons,bools)]
+hidden = [Hidden s c | s <- funs(persons,bools), c <- funs(persons,bools)] -- this is the search space
  
 -- model
 mln(Observed friends, Hidden smokes cancer, weights) =
