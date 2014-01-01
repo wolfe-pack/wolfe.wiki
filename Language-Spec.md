@@ -101,6 +101,8 @@ fun conditioned = model | weights <- (0.1, 0.3)
 
 best = argmax conditioned @bruteForceMax
 ```
+Question: How could we observe a few smokes,cancer etc atoms? Use "so that"? 
+
 
 ### Chunking Example
 ```haskell
