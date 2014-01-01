@@ -164,3 +164,29 @@ prediction2 = argmax (\y -> mln(Observed fr, y, w)) [Hidden s c | Hidden s c <- 
 prediction3 = argmax (\y -> mln(Observed fr, y, w)) [y | y <- hidden, smokes(y)("Anna"),cancer(y)("Anna")]  
 ```
 
+### CRF in Haskell
+```haskell
+-- Data structures
+data Observed = Observed { word :: [String], tag :: [String]}
+data Hidden = Hidden { chunk :: [String], ner :: [String] } 
+
+-- Search space of hidden variable for a given observation
+hidden x = let n = length(word(x)) in [Hidden chunk ner | chunk <- seqs ["VP","NP"] n, ner <- seqs ["PER","ORG"] n ]
+ 
+-- Model
+crf (Observed word tag, Hidden chunk ner, weights) = 
+    let n =        length(word)
+        bias =     sum [ ft(1,[chunk !! i],1.0) | i <- [0 .. n] ]
+        emission = sum [ ft(2,[chunk !! i, word !! i], 1.0) | i <- [0 .. n] ] 
+        trans =    sum [ ft(3,[chunk !! i, chunk !! (i + 1)], 1.0) | i <- [0 .. n - 1]]  
+    in dot(bias + emission + trans,weights)
+
+-- Predictor 
+predict w x = argmax(\y -> crf(x,y,w)) (hidden x)
+
+-- Loss, this is generic and can be re-used!
+perceptronLoss trainset model weights space = sum [(max (\y -> model(x,y,weights)) (space x)) - model(x,g,weights) | (x,g) <- trainset] 
+
+-- training function, takes a training set and returns a weight
+train trainset = \x -> predict (argmin (\w -> perceptronLoss trainset crf w hidden) (vectors)) x 
+```
