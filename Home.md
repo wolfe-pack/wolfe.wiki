@@ -8,3 +8,4 @@ Welcome to the Scala PPL Codefest wiki!
 * [[Helpful Stuff]]
 * [[Language Spec]]
 * [Trello Whiteboard](https://trello.com/b/IKoahVGl/frankenwolfe)
+* [[giter8]]
