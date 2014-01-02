@@ -9,12 +9,14 @@ Here are some examples.
 
 | Scala type | AST case class | 
 | --- | --- |
+| `Int` | `Ident(newTypeName("Int"))` |
 | `String` | `Ident(newTypeName("String"))` |
-| `Set[String]` | ```AppliedTypeTree(Ident(newTypeName("Set")),``` 
-| |  ```List(Ident(newTypeName("String"))))``` |
+| `Set[String]` | `AppliedTypeTree(Ident(newTypeName("Set")),List(Ident(newTypeName("String"))))` |
+| `Map[String, Int]` | `AppliedTypeTree(Ident(newTypeName("Map")), List(Ident(newTypeName("String")), Ident(newTypeName("Int"))))` |
 
-### Types
-   - ```String``` becomes ```Ident(name = TypeName_S("String"))```
+*Notes*
+- In general, AppliedTypeTree takes two arguments. The first argument tells us about the type and the second argument is a list that gives information about the types of parameters used to construct the types.
+
    - ```Set[String]``` becomes ```AppliedTypeTree(tpt =
      Ident(TypeName_R("Set")), args = List(Ident(name = TypeName_S("String"))))```
    - ```Map[String, Int]``` becomes ```AppliedTypeTree(tpt =  Ident(name
