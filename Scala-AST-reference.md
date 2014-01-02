@@ -10,7 +10,7 @@ Types are identified by either `Ident`, `Select` or `AppliedTypeTree`. See notes
 Here are some examples.
 
 | Scala type | AST case class | 
-| --- | --- |
+| --- |:--- |
 | `Int` | `Ident(newTypeName("Int"))` |
 | `String` | `Ident(newTypeName("String"))` |
 | `Foo` | `Ident(newTypeName("Foo"))` | 
@@ -39,7 +39,7 @@ New types defined using the `type` construction are represented by `TypeDef` nod
 4. The RHS which should be a valid type expression (that is, it should be something like what is defined in the *Types* section above.
 
 | Scala expression | AST case class | 
-| --- | --- |
+| --- |:--- |
 | `type Foo1 = Int` | `TypeDef(Modifiers(), newTypeName("Foo1"), List(), Ident(newTypeName("Int")))` |
 | `type Foo3 = Set[String]` | `TypeDef(Modifiers(), newTypeName("Foo3"), List(), AppliedTypeTree(Ident(newTypeName("Set")), List(Ident(newTypeName("String")))))` |
 | `type Foo8 = Foo` | `TypeDef(Modifiers(), newTypeName("Foo3"), List(), AppliedTypeTree(Ident(newTypeName("Set")), List(Ident(newTypeName("String")))))` |
@@ -50,7 +50,7 @@ New types defined using the `type` construction are represented by `TypeDef` nod
 Scala objects are either literals (integers, strings, etc) or are created by calling a constructor.
 
 | Scala object | AST case class | 
-| --- | --- |
+| --- |:--- |
 | `1` | `Literal(Constant(1))` |
 | `"wolfe"` | `Literal(Constant("wolfe"))` |
 | `1.3` | `Literal(Constant("wolfe"))` |
@@ -72,7 +72,7 @@ Assignment to a `val` is represented using the `ValDef` case class, which takes 
 Some examples below
 
 | Scala statement | AST case class | 
-| --- | --- |
+| --- |:--- |
 | `val num = 1` | `ValDef(Modifiers(), newTermName("num"), TypeTree(), Literal(Constant(1)))` |
 | `private val dbl: Double = 1.3` | `ValDef(Modifiers(), newTermName("num"), TypeTree(), Literal(Constant(1)))` |
 | `val foo = new Foo` | `ValDef(Modifiers(), newTermName("num"), TypeTree(), Literal(Constant(1)))` |
