@@ -52,13 +52,31 @@ Scala objects are either literals (integers, strings, etc) or are created by cal
 | Scala object | AST case class | 
 | --- | --- |
 | `1` | `Literal(Constant(1))` |
-| `"wolfe" | `Literal(Constant("wolfe"))` |
+| `"wolfe"` | `Literal(Constant("wolfe"))` |
 | `1.3` | `Literal(Constant("wolfe"))` |
 | `true` | `Literal(Constant(true))` |
 | `new Foo` | `Apply(Select(New(Ident(newTypeName("Foo"))), nme.CONSTRUCTOR), List())` |
 | `new Foo(a, b)` | `Apply(Select(New(Ident(newTypeName("Foo"))), nme.CONSTRUCTOR), List(Ident(newTermName("a")), Ident(newTermName("b"))))` |
 | `new some.where.Foo` | `Apply(Select(New(Select(Select(Ident(newTermName("some")), newTermName("where")), newTypeName("Foo"))), nme.CONSTRUCTOR), List())` |
 | `new some.where.Foo(a,b)` | `Apply(Select(New(Select(Select(Ident(newTermName("some")), newTermName("where")), newTypeName("Foo"))), nme.CONSTRUCTOR), List(Ident(newTermName("a")), Ident(newTermName("b"))))` | 
+
+
+### Assigning to val
+
+Assignment to a `val` is represented using the `ValDef` case class, which takes four arguments:
+1. Modifier, representing private/public/etc, which we won't use for now
+2. The name of the new term
+3. The type of the new term (if explicitly stated), as a type node (see section on *Types*)
+4. The right hand side (which could represent any expression)
+
+Some examples below
+| Scala statement | AST case class | 
+| --- | --- |
+| `val num = 1` | `ValDef(Modifiers(), newTermName("num"), TypeTree(), Literal(Constant(1)))` |
+| `private val dbl: Double = 1.3` | `ValDef(Modifiers(), newTermName("num"), TypeTree(), Literal(Constant(1)))` |
+| `val foo = new Foo` | `ValDef(Modifiers(), newTermName("num"), TypeTree(), Literal(Constant(1)))` |
+| `val fooab = new Foo(a, b)` | `ValDef(Modifiers(), newTermName("fooab"), TypeTree(), Apply(Select(New(Ident(newTypeName("Foo"))), nme.CONSTRUCTOR), List(Ident(newTermName("a")), Ident(newTermName("b")))))` |
+
 
 
 
