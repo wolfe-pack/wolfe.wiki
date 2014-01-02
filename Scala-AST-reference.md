@@ -35,7 +35,7 @@ Here are some examples.
 New types defined using the `type` construction are represented by `TypeDef` nodes in the AST. `TypeDef` takes four arguments:
 1. Modifiers, which indicates whether the new type is public/private/etc. We won't be needing this for now.
 2. The name of the new type
-3. A list of parameters for the type (eg, for cases like `type Foo[T, S] = Map[T, S]`.
+3. A list of parameters for the type (eg, for cases like `type Foo[T, S] = Map[T, S]`. Not sure if we will need this.
 4. The RHS which should be a valid type expression (that is, it should be something like what is defined in the *Types* section above.
 
 | Scala expression | AST case class | 
@@ -45,10 +45,26 @@ New types defined using the `type` construction are represented by `TypeDef` nod
 | `type Foo8 = Foo` | `TypeDef(Modifiers(), newTypeName("Foo3"), List(), AppliedTypeTree(Ident(newTypeName("Set")), List(Ident(newTypeName("String")))))` |
 | `type Foo12[T] = Set[T]` | `TypeDef(Modifiers(), newTypeName("Foo12"), List(TypeDef(Modifiers(PARAM), newTypeName("T"), List(), TypeBoundsTree(Select(Select(Ident(nme.ROOTPKG), scala), newTypeName("Nothing")), Select(Select(Ident(nme.ROOTPKG), scala), newTypeName("Any"))))), AppliedTypeTree(Ident(newTypeName("Set")), List(Ident(newTypeName("T")))))` |
 
+### Creating objects
+
+Scala objects are either literals (integers, strings, etc) or are created by calling a constructor.
+
+| Scala object | AST case class | 
+| --- | --- |
+| `1` | `Literal(Constant(1))` |
+| `"wolfe" | `Literal(Constant("wolfe"))` |
+| `1.3` | `Literal(Constant("wolfe"))` |
+| `true` | `Literal(Constant(true))` |
+| `new Foo` | `Apply(Select(New(Ident(newTypeName("Foo"))), nme.CONSTRUCTOR), List())` |
+| `new Foo(a, b)` | `Apply(Select(New(Ident(newTypeName("Foo"))), nme.CONSTRUCTOR), List(Ident(newTermName("a")), Ident(newTermName("b"))))` |
+| `new some.where.Foo` | `Apply(Select(New(Select(Select(Ident(newTermName("some")), newTermName("where")), newTypeName("Foo"))), nme.CONSTRUCTOR), List())` |
+| `new some.where.Foo(a,b)` | `Apply(Select(New(Select(Select(Ident(newTermName("some")), newTermName("where")), newTypeName("Foo"))), nme.CONSTRUCTOR), List(Ident(newTermName("a")), Ident(newTermName("b"))))` | 
 
 
 
 
-The rhs tree above should be a Type tree as described in the section Types.
+
+
+
 
 
