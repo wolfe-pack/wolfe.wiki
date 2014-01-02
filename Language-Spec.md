@@ -206,17 +206,15 @@ val prediction2 = argmax (hidden filter {h => h.smokes('Anna) && h.cancer('Anna)
 ```
 
 ### Compilable equivalent code in Racket
-```scheme
+```racket
 (define persons (set 'Anna 'Bob))
 
-(define mln 
-  (λ (smokes cancer friends weights)
-    (define f1 (sum persons 
-                    (λ p (implies (smokes p) (cancer p)))))
-    (define f2 (sum (cartesian-product (list persons persons)) 
-                    (λ (p q) (implies (friends p q) 
-                                      (iff (smokes p) (smokes q))))))
-    (dot weights (vector+ f1 f2))))
+(define (mln smokes cancer friends weights)
+  (define f1 (sum persons (λ p (implies (smokes p) (cancer p)))))
+  (define f2 (sum (cartesian-product (list persons persons)) 
+                  (λ (p q) (implies (friends p q) 
+                                    (iff (smokes p) (smokes q))))))
+  (dot weights (vector+ f1 f2)))
 
 (define weights (list 2 0))
 
