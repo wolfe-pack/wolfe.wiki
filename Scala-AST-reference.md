@@ -11,7 +11,7 @@
      TypeName_S("String")), Ident(name = TypeName_S("Int"))))```
 
 ### Creating new types
-    - ```type Person = <some-type>``` becomes ```TypeDef(name =TypeName_R("Person"), rhs = <a tree that represents the right hand side>)```
+   - ```type Person = <some-type>``` becomes ```TypeDef(name =TypeName_R("Person"), rhs = <a tree that represents the right hand side>)```
 
 The rhs tree above should be a Type tree as described in the section [[Types]].
 
