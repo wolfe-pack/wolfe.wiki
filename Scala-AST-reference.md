@@ -18,31 +18,14 @@ Here are some examples.
 | `Map[String, Int]` | `AppliedTypeTree(Ident(newTypeName("Map")), List(Ident(newTypeName("String")), Ident(newTypeName("Int"))))` |
 | `(String, Int)` | `AppliedTypeTree(Select(Ident(scala), newTypeName("Tuple2")), List(Ident(newTypeName("String")), Ident(newTypeName("Int"))))` |
 | `(String, Int, Double)` | `AppliedTypeTree(Select(Ident(scala), newTypeName("Tuple3")), List(Ident(newTypeName("String")), Ident(newTypeName("Int")), Ident(newTypeName("Double"))))` | 
-
-
+| `String => Double` | `AppliedTypeTree(Select(Select(Ident(nme.ROOTPKG), scala), newTypeName("Function1")), List(Ident(newTypeName("String")), Ident(newTypeName("Double"))))` |
+| `(String, Int) => Double | `AppliedTypeTree(Select(Select(Ident(nme.ROOTPKG), scala), newTypeName("Function2")), List(Ident(newTypeName("String")), Ident(newTypeName("Int")), Ident(newTypeName("Double")))` |
+| `String => Int => Double` | `AppliedTypeTree(Select(Select(Ident(nme.ROOTPKG), scala), newTypeName("Function1")), List(Ident(newTypeName("String")), AppliedTypeTree(Select(Select(Ident(nme.ROOTPKG), scala), newTypeName("Function1")), List(Ident(newTypeName("Int")), Ident(newTypeName("Double"))))))` | 
 
 *Notes*
-- In general, AppliedTypeTree takes two arguments. The first argument tells us about the type and the second argument is a list that gives information about the types of parameters used to construct the types.
-
-   - ```Set[String]``` becomes ```AppliedTypeTree(tpt =
-     Ident(TypeName_R("Set")), args = List(Ident(name = TypeName_S("String"))))```
-   - ```Map[String, Int]``` becomes ```AppliedTypeTree(tpt =  Ident(name
-     = TypeName_R("Map")), args = List(Ident(name =
-     TypeName_S("String")), Ident(name = TypeName_S("Int"))))```
-
-   - ```String => Int``` becomes
-   ```
-   AppliedTypeTree(tpt = Select(name =  TypeName_S("Function1")),
-                   args = List(Ident(name = TypeName_R("String")),
-                               Ident(name = TypeName_R("Int"))))
-   ```
-  - ```(Double, String) => Int``` becomes
-   ```
-   AppliedTypeTree(tpt = Select(name =  TypeName_S("Function2")),
-                   args = List(Ident(name = TypeName_R("Double")),
-                               Ident(name = TypeName_R("String")),
-                               Ident(name = TypeName_R("Int"))))
-   ```
+- In general, `AppliedTypeTree` takes two arguments. The first argument tells us about the type and the second argument is a list that gives information about the types of parameters used to construct the types.
+- `Select` is used to pick a member of a type or an object. We will see more of this below too.
+- Some `Ident`s take the word scala as a parameter. Most likely, we won't be using this. So, for now, let's ignore them. Ditto for `nme.ROOTPKG`.
 
 
 ### Creating new types
