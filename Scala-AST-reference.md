@@ -4,9 +4,18 @@
 - Classes prefixed with the name ```TypeName``` are in ```Names```?
 
 
+
 ### Types
 
-- ```String``` becomes ```Ident(String)```
-- ```Set[String]``` becomes ```AppliedTypeTree(tpt = Ident(TypeName_R("Set")), args
-  = List(Ident(TypeName_S("String"))))```
-- ```Map[String, Int]``` becomes ```AppliedTypeTree(tpt =  Ident(TypeName_R("Map")), args = List(Ident(TypeName_S("String")), Ident(TypeName_S("Int"))))````
+- ```String``` becomes ```Ident(name = TypeName_S("String"))```
+- ```Set[String]``` becomes ```AppliedTypeTree(tpt =
+  Ident(TypeName_R("Set")), args = List(Ident(name = TypeName_S("String"))))```
+- ```Map[String, Int]``` becomes ```AppliedTypeTree(tpt =  Ident(name
+  = TypeName_R("Map")), args = List(Ident(name =
+  TypeName_S("String")), Ident(name = TypeName_S("Int"))))````
+
+### Assignment
+
+- ```type Person = <some-type>``` becomes ```TypeDef(name =
+  TypeName_R("Person"), rhs = <a tree that represents the right hand side>)```
+
