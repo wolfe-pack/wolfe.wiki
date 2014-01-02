@@ -224,7 +224,7 @@ val prediction2 = argmax (hidden filter {h => h.smokes('Anna) && h.cancer('Anna)
       
 (define all-smokes-cancer-functions
    (cartesian-product (funs persons booleans)
-                             (funs persons booleans)))
+                      (funs persons booleans)))
 
 (define prediction1 
   (argmax all-smokes-cancer-functions
