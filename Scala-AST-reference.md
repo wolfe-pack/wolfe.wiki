@@ -1,7 +1,7 @@
 This document is not a formal reference for the AST created by the Scala compiler. It provides several examples for the kinds of nodes in the AST that we may encounter.
 
 ### General notes
-- All the types (say ```X```) should be prefixed by ```global.X``` when used in a case statement.
+- All the case classes here (say ```X```) should be prefixed by ```global.X``` when used in a case statement. To avoid that, we could `import global._`.
 
 - Type names (like Int, Map, etc) either belong to a class called ```TypeName_S``` or ```TypeName_R```. But these are private members of the class ```Names``` so we cannot pattern match against them. However, any AST node that is a type name has the flag ```isTypeName``` set to ```true```. This could be used to identify type names. Below, all type names are represented by the string ```newTypeName("<some-name>")```.
 
