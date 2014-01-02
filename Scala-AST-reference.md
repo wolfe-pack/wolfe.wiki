@@ -27,7 +27,7 @@ Here are some examples.
 
 *Notes*
 - In general, `AppliedTypeTree` takes two arguments. The first argument tells us about the type and the second argument is a list that gives information about the types of parameters used to construct the types.
-- `Select` is used to pick a member of a type or an object. We will see more of this below too.
+- `Select` is used to pick a member of a type or an object as `Select(identifier, member)`. In the examples above, note that this is nested repeatedly till we drill down to the member we need. We will see more of this below too.
 - Some `Ident`s take the word scala as a parameter. Most likely, we won't be using this. So, for now, let's ignore them. Ditto for `nme.ROOTPKG`.
 
 
@@ -75,8 +75,8 @@ Some examples below
 | Scala statement | AST case class | 
 | --- |:--- |
 | `val num = 1` | `ValDef(Modifiers(), newTermName("num"), TypeTree(), Literal(Constant(1)))` |
-| `private val dbl: Double = 1.3` | `ValDef(Modifiers(), newTermName("num"), TypeTree(), Literal(Constant(1)))` |
-| `val foo = new Foo` | `ValDef(Modifiers(), newTermName("num"), TypeTree(), Literal(Constant(1)))` |
+| `private val dbl: Double = 1.3` | `ValDef(Modifiers(PRIVATE), newTermName("dbl"), Ident(newTypeName("Double")), Literal(Constant(1.3)))` |
+| `val foo = new Foo` | `ValDef(Modifiers(PRIVATE), newTermName("dbl"), Ident(newTypeName("Double")), Literal(Constant(1.3)))` |
 | `val fooab = new Foo(a, b)` | `ValDef(Modifiers(), newTermName("fooab"), TypeTree(), Apply(Select(New(Ident(newTypeName("Foo"))), nme.CONSTRUCTOR), List(Ident(newTermName("a")), Ident(newTermName("b")))))` |
 
 
