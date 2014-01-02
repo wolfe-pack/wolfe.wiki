@@ -1,6 +1,16 @@
 ### General notes
-   - Nearly all AST class ```X``` is really ```global.X```.
-   - Classes prefixed with the name ```TypeName``` are in ```Names```?
+- All the types (say ```X```) should be prefixed by ```global.X``` when used in a case statement.
+
+- Type names (like Int, Map, etc) either belong to a class called ```TypeName_S``` or ```TypeName_R```. But these are private members of the class ```Names``` so we cannot pattern match against them. However, any AST node that is a type name has the flag ```isTypeName``` set to ```true```. This could be used to identify type names. Below, all type names are represented by the string ```newTypeName("<some-name>")```.
+
+### Types
+
+Here are some examples.
+
+| Scala type | AST case class | 
+| --- | --- |
+| `String` | `Ident(newTypeName("String"))` |
+| `Set[String]` | `AppliedTypeTree(Ident(newTypeName("Set")), List(Ident(newTypeName("String"))))` |
 
 ### Types
    - ```String``` becomes ```Ident(name = TypeName_S("String"))```
@@ -29,4 +39,5 @@
    - ```type Person = <some-type>``` becomes ```TypeDef(name =TypeName_R("Person"), rhs = <a tree that represents the right hand side>)```
 
 The rhs tree above should be a Type tree as described in the section Types.
+
 
