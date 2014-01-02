@@ -11,8 +11,15 @@ Here are some examples.
 | --- | --- |
 | `Int` | `Ident(newTypeName("Int"))` |
 | `String` | `Ident(newTypeName("String"))` |
+| `Foo` | `Ident(newTypeName("Foo"))` | 
+| `java.util.Random` | `Select(Select(Ident(newTermName("java")), newTermName("util")), newTypeName("Random"))` |
+| `scala.util.Random` | `Select(Select(Ident(newTermName("scala")), newTermName("util")), newTypeName("Random"))` |
 | `Set[String]` | `AppliedTypeTree(Ident(newTypeName("Set")),List(Ident(newTypeName("String"))))` |
 | `Map[String, Int]` | `AppliedTypeTree(Ident(newTypeName("Map")), List(Ident(newTypeName("String")), Ident(newTypeName("Int"))))` |
+| `(String, Int)` | `AppliedTypeTree(Select(Ident(scala), newTypeName("Tuple2")), List(Ident(newTypeName("String")), Ident(newTypeName("Int"))))` |
+| `(String, Int, Double)` | `AppliedTypeTree(Select(Ident(scala), newTypeName("Tuple3")), List(Ident(newTypeName("String")), Ident(newTypeName("Int")), Ident(newTypeName("Double"))))` | 
+
+
 
 *Notes*
 - In general, AppliedTypeTree takes two arguments. The first argument tells us about the type and the second argument is a list that gives information about the types of parameters used to construct the types.
