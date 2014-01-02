@@ -7,3 +7,4 @@ Welcome to the Scala PPL Codefest wiki!
 * [[Goals and Tasks]]
 * [[Helpful Stuff]]
 * [[Language Spec]]
+* [Trello Whiteboard](https://trello.com/b/IKoahVGl/frankenwolfe)
