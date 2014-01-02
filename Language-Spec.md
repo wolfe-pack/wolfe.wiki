@@ -210,10 +210,10 @@ val prediction2 = argmax (hidden filter {h => h.smokes('Anna) && h.cancer('Anna)
 (define persons (set 'Anna 'Bob))
 
 (define (mln smokes cancer friends weights)
-  (define f1 (sum persons (λ p (implies (smokes p) (cancer p)))))
+  (define f1 (sum persons (λ p (feature 1 (implies (smokes p) (cancer p))))))
   (define f2 (sum (cartesian-product (list persons persons)) 
-                  (λ (p q) (implies (friends p q) 
-                                    (iff (smokes p) (smokes q))))))
+                  (λ (p q) (feature 2 (implies (friends p q) 
+                                               (iff (smokes p) (smokes q)))))))
   (dot weights (vector+ f1 f2)))
 
 (define weights (list 2 0))
