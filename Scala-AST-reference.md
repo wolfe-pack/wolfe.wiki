@@ -1,3 +1,5 @@
+This document is not a formal reference for the AST created by the Scala compiler. It provides several examples for the kinds of nodes in the AST that we may encounter.
+
 ### General notes
 - All the types (say ```X```) should be prefixed by ```global.X``` when used in a case statement.
 
@@ -29,8 +31,23 @@ Here are some examples.
 - Some `Ident`s take the word scala as a parameter. Most likely, we won't be using this. So, for now, let's ignore them. Ditto for `nme.ROOTPKG`.
 
 
-### Creating new types
-   - ```type Person = <some-type>``` becomes ```TypeDef(name =TypeName_R("Person"), rhs = <a tree that represents the right hand side>)```
+### Aliasing new types
+New types defined using the `type` construction are represented by `TypeDef` nodes in the AST. `TypeDef` takes four arguments:
+1. Modifiers, which indicates whether the new type is public/private/etc. We won't be needing this for now.
+2. The name of the new type
+3. A list of parameters for the type (eg, for cases like `type Foo[T, S] = Map[T, S]`.
+4. The RHS which should be a valid type expression (that is, it should be something like what is defined in the *Types* section above.
+
+| Scala expression | AST case class | 
+| --- | --- |
+| `type Foo1 = Int` | `TypeDef(Modifiers(), newTypeName("Foo1"), List(), Ident(newTypeName("Int")))` |
+| `type Foo3 = Set[String]` | `TypeDef(Modifiers(), newTypeName("Foo3"), List(), AppliedTypeTree(Ident(newTypeName("Set")), List(Ident(newTypeName("String")))))` |
+| `type Foo8 = Foo` | `TypeDef(Modifiers(), newTypeName("Foo3"), List(), AppliedTypeTree(Ident(newTypeName("Set")), List(Ident(newTypeName("String")))))` |
+| `type Foo12[T] = Set[T]` | `TypeDef(Modifiers(), newTypeName("Foo12"), List(TypeDef(Modifiers(PARAM), newTypeName("T"), List(), TypeBoundsTree(Select(Select(Ident(nme.ROOTPKG), scala), newTypeName("Nothing")), Select(Select(Ident(nme.ROOTPKG), scala), newTypeName("Any"))))), AppliedTypeTree(Ident(newTypeName("Set")), List(Ident(newTypeName("T")))))` |
+
+
+
+
 
 The rhs tree above should be a Type tree as described in the section Types.
 
