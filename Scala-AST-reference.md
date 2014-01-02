@@ -10,7 +10,8 @@ Here are some examples.
 | Scala type | AST case class | 
 | --- | --- |
 | `String` | `Ident(newTypeName("String"))` |
-| `Set[String]` | `AppliedTypeTree(Ident(newTypeName("Set")), List(Ident(newTypeName("String"))))` |
+| `Set[String]` | ```AppliedTypeTree(Ident(newTypeName("Set")), 
+  List(Ident(newTypeName("String"))))``` |
 
 ### Types
    - ```String``` becomes ```Ident(name = TypeName_S("String"))```
