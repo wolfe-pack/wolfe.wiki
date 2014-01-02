@@ -16,5 +16,5 @@
 - ```type Person = <some-type>``` becomes ```TypeDef(name =
   TypeName_R("Person"), rhs = <a tree that represents the right hand side>)```
 
-The rhs tree above should be a Type tree as described in the section [Types][types-section]
+The rhs tree above should be a Type tree as described in the section [Types]
 
