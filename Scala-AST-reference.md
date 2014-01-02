@@ -70,6 +70,7 @@ Assignment to a `val` is represented using the `ValDef` case class, which takes 
 4. The right hand side (which could represent any expression)
 
 Some examples below
+
 | Scala statement | AST case class | 
 | --- | --- |
 | `val num = 1` | `ValDef(Modifiers(), newTermName("num"), TypeTree(), Literal(Constant(1)))` |
