@@ -14,7 +14,7 @@
   = TypeName_R("Map")), args = List(Ident(name =
   TypeName_S("String")), Ident(name = TypeName_S("Int"))))````
 
-### Assignment
+### Creating new types
 
 - ```type Person = <some-type>``` becomes ```TypeDef(name =
   TypeName_R("Person"), rhs = <a tree that represents the right hand side>)```
