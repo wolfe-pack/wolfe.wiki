@@ -10,6 +10,11 @@
      = TypeName_R("Map")), args = List(Ident(name =
      TypeName_S("String")), Ident(name = TypeName_S("Int"))))```
 
+   - ```String => Int``` becomes
+     ```AppliedTypeTree(tpt = Select(name =  TypeName_S("Function1")),
+                args = List(Ident(name = TypeName_R("String")),
+                            Ident(name = TypeName_R("Int"))))```
+
 ### Creating new types
    - ```type Person = <some-type>``` becomes ```TypeDef(name =TypeName_R("Person"), rhs = <a tree that represents the right hand side>)```
 
