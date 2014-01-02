@@ -47,7 +47,7 @@ New types defined using the `type` construction are represented by `TypeDef` nod
 
 ### Creating objects
 
-Scala objects are either literals (integers, strings, etc) or are created by calling a constructor.
+Scala objects are either literals (integers, strings, etc) or are created by applying a constructor. Symbols look like a combination of both.
 
 | Scala object | AST case class | 
 | --- |:--- |
@@ -55,6 +55,7 @@ Scala objects are either literals (integers, strings, etc) or are created by cal
 | `"wolfe"` | `Literal(Constant("wolfe"))` |
 | `1.3` | `Literal(Constant("wolfe"))` |
 | `true` | `Literal(Constant(true))` |
+| `'Anna` | `Apply(Select(Ident(scala), newTermName("Symbol")), List(Literal(Constant("Anna"))))` |
 | `new Foo` | `Apply(Select(New(Ident(newTypeName("Foo"))), nme.CONSTRUCTOR), List())` |
 | `new Foo(a, b)` | `Apply(Select(New(Ident(newTypeName("Foo"))), nme.CONSTRUCTOR), List(Ident(newTermName("a")), Ident(newTermName("b"))))` |
 | `new some.where.Foo` | `Apply(Select(New(Select(Select(Ident(newTermName("some")), newTermName("where")), newTypeName("Foo"))), nme.CONSTRUCTOR), List())` |
