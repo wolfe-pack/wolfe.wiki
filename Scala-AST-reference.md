@@ -157,7 +157,7 @@ Examples:
 ### Others 
 
 1. for comprehensions
-2. lambda expressions
+2. Blocks
  
 
 
