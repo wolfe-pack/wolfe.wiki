@@ -131,10 +131,18 @@ Examples
 | `def f(a: Int, b: String) = a + b` | `DefDef(Modifiers(), newTermName("f"), List(), List(List(ValDef(Modifiers(PARAM), newTermName("a"), Ident(newTypeName("Int")), EmptyTree), ValDef(Modifiers(PARAM), newTermName("b"), Ident(newTypeName("String")), EmptyTree))), TypeTree(), Apply(Select(Ident(newTermName("a")), newTermName("$plus")), List(Ident(newTermName("b")))))` | 
 | `def f(a: Int)(b: String) = a + b` | `DefDef(Modifiers(), newTermName("f"), List(), List(List(ValDef(Modifiers(PARAM), newTermName("a"), Ident(newTypeName("Int")), EmptyTree)), List(ValDef(Modifiers(PARAM), newTermName("b"), Ident(newTypeName("String")), EmptyTree))), TypeTree(), Apply(Select(Ident(newTermName("a")), newTermName("$plus")), List(Ident(newTermName("b")))))` |
 
+### Lambda expressions
+Lambda expressions are defined using the case class `Function`, which takes two arguments
 
+1. The parameters, as a list of `ValDef`s
+2. The body of function as a `Tree`
 
-
-
+Examples:
+| Lambda expression | AST case class |
+| --- |:--- |
+| `{x: Int => x}` | `ValDef(Modifiers(), newTermName("f"), TypeTree(), Function(List(ValDef(Modifiers(PARAM), newTermName("x"), Ident(newTypeName("Int")), EmptyTree)), Ident(newTermName("x"))))` | 
+| `{p: (Int, Int) => p._1 + p._2}` | `ValDef(Modifiers(), newTermName("g"), TypeTree(), Function(List(ValDef(Modifiers(PARAM), newTermName("p"), AppliedTypeTree(Select(Ident(scala), newTypeName("Tuple2")), List(Ident(newTypeName("Int")), Ident(newTypeName("Int")))), EmptyTree)), Apply(Select(Select(Ident(newTermName("p")), newTermName("_1")), newTermName("$plus")), List(Select(Ident(newTermName("p")), newTermName("_2"))))))` | 
+| `{x: Int => y: Int => x + y}` | `ValDef(Modifiers(), newTermName("h"), TypeTree(), Function(List(ValDef(Modifiers(PARAM), newTermName("x"), Ident(newTypeName("Int")), EmptyTree)), Function(List(ValDef(Modifiers(PARAM), newTermName("y"), Ident(newTypeName("Int")), EmptyTree)), Apply(Select(Ident(newTermName("x")), newTermName("$plus")), List(Ident(newTermName("y")))))))` |
 
 
 
