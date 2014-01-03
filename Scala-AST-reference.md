@@ -151,8 +151,10 @@ These are huge. Not sure if we need this.
 
 ### Others 
 
-1. for comprehensions
-2. Blocks
+1. for comprehensions: For comprehensions are syntactically translated into expressions that use map, filter, etc. So we will only be dealing with such expressions. To see examples of the translations see [[http://docs.scala-lang.org/tutorials/FAQ/yield.html]]
+
+2. Blocks: Blocks are enclosed in a `Block` object, which contains a list of trees.
+
  
 
 
