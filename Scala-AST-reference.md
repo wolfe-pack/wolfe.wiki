@@ -103,7 +103,18 @@ Examples:
 2. One weird case is the `x :: xs` construction used to create a list. The `::` is really a function of `xs`. To handle this, this is translated to ```val x$1 = x; xs.$colon$colon(x$1)```. This is then parsed as a `Block` object containing a list of two statements: a val assignment followed by a function call.
 3. Note that as far as the AST is concerned, we don't distinguish between calling a function with a dot or with a space.
 
+### Defining functions
 
+### Defining classes/case classes
 
+### Code blocks
+
+### Imports
+
+### Others 
+
+1. for comprehensions
+2. lambda expressions
+ 
 
 
