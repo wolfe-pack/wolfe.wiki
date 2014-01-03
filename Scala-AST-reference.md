@@ -73,6 +73,11 @@ Scala objects are either literals (integers, strings, etc) or are created by app
 | `new some.where.Foo` | `Apply(Select(New(Select(Select(Ident(newTermName("some")), newTermName("where")), newTypeName("Foo"))), nme.CONSTRUCTOR), List())` |
 | `new some.where.Foo(a,b)` | `Apply(Select(New(Select(Select(Ident(newTermName("some")), newTermName("where")), newTypeName("Foo"))), nme.CONSTRUCTOR), List(Ident(newTermName("a")), Ident(newTermName("b"))))` | 
 
+After typer:
+| `new String` | `Apply(Select(New(Ident(newTypeName("String"))), nme.CONSTRUCTOR), List())` |
+
+After refchecks:
+| `new String` | `Apply(Select(New(TypeTree()), nme.CONSTRUCTOR), List())`|
 
 ### Assigning to val
 
