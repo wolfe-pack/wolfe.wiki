@@ -149,6 +149,23 @@ Examples:
 
 These are huge. Not sure if we need this. 
 
+### Annotations
+Annotations are part of the `Modifiers` argument of the `ValDef`/`DefDef` type definitions. If there are any annotations, then the modifiers is populated. The case class `Modifiers`  has three arguments:
+
+1. A Long indicating flags (like PARAM, etc) which we probably don't care for at this point
+2. A qualifier for public/private/etc
+3. A list of Trees, each of which contains an annotation
+
+For example, if a function/field is marked as `@deprecated`, its AST will contain the following modifier
+`Modifiers(NoFlags, tpnme.EMPTY, List(Apply(Select(New(Ident(newTypeName("deprecated"))), nme.CONSTRUCTOR)`.
+
+Note that the annotation is created by calling the constructor of the class `deprecated`.
+
+*Important note*: The scala doc for the Modifier class says 
+>  the typechecker drops these annotations, use the AnnotationInfo's (Symbol.annotations) in later phases.
+
+Not sure what this means, but we should watch out.
+
 ### Others 
 
 1. for comprehensions: For comprehensions are syntactically translated into expressions that use map, filter, etc. So we will only be dealing with such expressions. To see examples of the translations see [[http://docs.scala-lang.org/tutorials/FAQ/yield.html]]
