@@ -43,7 +43,7 @@ New types defined using the `type` construction are represented by `TypeDef` nod
 | --- |:--- |
 | `type Foo1 = Int` | `TypeDef(Modifiers(), newTypeName("Foo1"), List(), Ident(newTypeName("Int")))` |
 | `type Foo3 = Set[String]` | `TypeDef(Modifiers(), newTypeName("Foo3"), List(), AppliedTypeTree(Ident(newTypeName("Set")), List(Ident(newTypeName("String")))))` |
-| `type Foo8 = Foo` | `TypeDef(Modifiers(), newTypeName("Foo3"), List(), AppliedTypeTree(Ident(newTypeName("Set")), List(Ident(newTypeName("String")))))` |
+| `type Foo8 = Foo` | `TypeDef(Modifiers(), newTypeName("Foo8"), List(), Ident(newTypeName("Foo")))` |
 | `type Foo12[T] = Set[T]` | `TypeDef(Modifiers(), newTypeName("Foo12"), List(TypeDef(Modifiers(PARAM), newTypeName("T"), List(), TypeBoundsTree(Select(Select(Ident(nme.ROOTPKG), scala), newTypeName("Nothing")), Select(Select(Ident(nme.ROOTPKG), scala), newTypeName("Any"))))), AppliedTypeTree(Ident(newTypeName("Set")), List(Ident(newTypeName("T")))))` |
 
 ### Creating objects
@@ -54,7 +54,7 @@ Scala objects are either literals (integers, strings, etc) or are created by app
 | --- |:--- |
 | `1` | `Literal(Constant(1))` |
 | `"wolfe"` | `Literal(Constant("wolfe"))` |
-| `1.3` | `Literal(Constant("wolfe"))` |
+| `1.3` | `Literal(Constant(1.3))` |
 | `true` | `Literal(Constant(true))` |
 | `(1, 2)` | `Apply(Select(Ident(scala), newTermName("Tuple2")), List(Literal(Constant(1)), Literal(Constant(2))))` |
 | `'Anna` | `Apply(Select(Ident(scala), newTermName("Symbol")), List(Literal(Constant("Anna"))))` |
