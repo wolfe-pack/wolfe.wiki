@@ -138,6 +138,7 @@ Lambda expressions are defined using the case class `Function`, which takes two 
 2. The body of function as a `Tree`
 
 Examples:
+
 | Lambda expression | AST case class |
 | --- |:--- |
 | `{x: Int => x}` | `ValDef(Modifiers(), newTermName("f"), TypeTree(), Function(List(ValDef(Modifiers(PARAM), newTermName("x"), Ident(newTypeName("Int")), EmptyTree)), Ident(newTermName("x"))))` | 
