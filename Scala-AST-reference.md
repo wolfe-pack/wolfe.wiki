@@ -145,14 +145,9 @@ Examples:
 | `{p: (Int, Int) => p._1 + p._2}` | `Function(List(ValDef(Modifiers(PARAM), newTermName("p"), AppliedTypeTree(Select(Ident(scala), newTypeName("Tuple2")), List(Ident(newTypeName("Int")), Ident(newTypeName("Int")))), EmptyTree)), Apply(Select(Select(Ident(newTermName("p")), newTermName("_1")), newTermName("$plus")), List(Select(Ident(newTermName("p")), newTermName("_2")))))` | 
 | `{x: Int => y: Int => x + y}` | `Function(List(ValDef(Modifiers(PARAM), newTermName("x"), Ident(newTypeName("Int")), EmptyTree)), Function(List(ValDef(Modifiers(PARAM), newTermName("y"), Ident(newTypeName("Int")), EmptyTree)), Apply(Select(Ident(newTermName("x")), newTermName("$plus")), List(Ident(newTermName("y"))))))` |
 
-
-
-
 ### Defining classes/case classes
 
-### Code blocks
-
-### Imports
+These are huge. Not sure if we need this. 
 
 ### Others 
 
