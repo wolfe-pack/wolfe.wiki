@@ -93,7 +93,9 @@ Examples:
 |`f(10)` | `Apply(Ident(newTermName("f")), List(Literal(Constant(10))))` |
 |`val a = foo(10)` |  `ValDef(Modifiers(), newTermName("a"), TypeTree(), Apply(Ident(newTermName("f")), List(Literal(Constant(10)))))` |
 | `foo.call(1, 3)` | `Apply(Select(Ident(newTermName("foo")), newTermName("call")), List(Literal(Constant(1)), Literal(Constant(3))))` |
+| `1 + 3` | `Apply(Select(Literal(Constant(1)), newTermName("$plus")), List(Literal(Constant(3))))` |
 | `bar.execute("mary", "lamb")` | `Apply(Select(Ident(newTermName("bar")), newTermName("execute")), List(Literal(Constant("mary")), Literal(Constant("lamb"))))` | 
+| `a + 3` | `Apply(Select(Ident(newTermName("a")), newTermName("$plus")), List(Literal(Constant(3))))` |
 | `f1 + f2` | `Apply(Select(Ident(newTermName("f1")), newTermName("$plus")), List(Ident(newTermName("f2"))))` |
 | `(f1 + f2) dot weights` | `Apply(Select(Apply(Select(Ident(newTermName("f1")), newTermName("$plus")), List(Ident(newTermName("f2")))), newTermName("dot")), List(Ident(newTermName("weights"))))` |
 
