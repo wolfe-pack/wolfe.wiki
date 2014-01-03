@@ -8,8 +8,9 @@ This document is not a formal reference for the AST created by the Scala compile
 - Type names (like Int, Map, etc) either belong to a class called ```TypeName_S``` or ```TypeName_R```. But these are private members of the class ```Names``` so we cannot pattern match against them. However, any AST node that is a type name has the flag ```isTypeName``` set to ```true```. This could be used to identify type names. Below, all type names are represented by the string ```newTypeName("<some-name>")```.
 
 ### Types
-Types are identified by either `Ident`, `Select` or `AppliedTypeTree`. See notes on `Select` below.
-Here are some examples.
+Types are identified by either `Ident`, `Select` or `AppliedTypeTree`. See notes on `Select` below. 
+
+Here are some examples. Any place where there is a call to `setOriginal` below, we can get the original using TypeTree.original.
 
 | Original code | AST after type inference |
 | --- |:--- |
