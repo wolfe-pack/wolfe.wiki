@@ -1,5 +1,3 @@
-## This document is out of date as of 12:30 PM
-
 This document is not a formal reference for the AST created by the Scala compiler. It provides several examples for the kinds of nodes in the AST that we may encounter.
 
 ### General notes
