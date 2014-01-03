@@ -33,6 +33,7 @@ Here are some examples.
 
 ### Aliasing new types
 New types defined using the `type` construction are represented by `TypeDef` nodes in the AST. `TypeDef` takes four arguments:
+
 1. Modifiers, which indicates whether the new type is public/private/etc. We won't be needing this for now.
 2. The name of the new type
 3. A list of parameters for the type (eg, for cases like `type Foo[T, S] = Map[T, S]`. Not sure if we will need this.
@@ -55,6 +56,7 @@ Scala objects are either literals (integers, strings, etc) or are created by app
 | `"wolfe"` | `Literal(Constant("wolfe"))` |
 | `1.3` | `Literal(Constant("wolfe"))` |
 | `true` | `Literal(Constant(true))` |
+| `(1, 2)` | `Apply(Select(Ident(scala), newTermName("Tuple2")), List(Literal(Constant(1)), Literal(Constant(2))))` |
 | `'Anna` | `Apply(Select(Ident(scala), newTermName("Symbol")), List(Literal(Constant("Anna"))))` |
 | `new Foo` | `Apply(Select(New(Ident(newTypeName("Foo"))), nme.CONSTRUCTOR), List())` |
 | `new Foo(a, b)` | `Apply(Select(New(Ident(newTypeName("Foo"))), nme.CONSTRUCTOR), List(Ident(newTermName("a")), Ident(newTermName("b"))))` |
@@ -65,6 +67,7 @@ Scala objects are either literals (integers, strings, etc) or are created by app
 ### Assigning to val
 
 Assignment to a `val` is represented using the `ValDef` case class, which takes four arguments:
+
 1. Modifier, representing private/public/etc, which we won't use for now
 2. The name of the new term
 3. The type of the new term (if explicitly stated), as a type node (see section on *Types*)
@@ -79,10 +82,26 @@ Some examples below
 | `val foo = new Foo` | `ValDef(Modifiers(), newTermName("foo"), TypeTree(), Apply(Select(New(Ident(newTypeName("Foo"))), nme.CONSTRUCTOR), List()))` |
 | `val fooab = new Foo(a, b)` | `ValDef(Modifiers(), newTermName("fooab"), TypeTree(), Apply(Select(New(Ident(newTypeName("Foo"))), nme.CONSTRUCTOR), List(Ident(newTermName("a")), Ident(newTermName("b")))))` |
 
+### Function calls
 
+Function calls are translated to the `Apply` case class. `Apply` takes two arguments -- a `Select` or an `Ident` for the function and a list of arguments. Each element in the argument list is an AST representing it.
 
+Examples:
 
+| Scala statement | AST case class | 
+| --- |:--- |
+|`f(10)` | `Apply(Ident(newTermName("f")), List(Literal(Constant(10))))` |
+|`val a = foo(10)` |  `ValDef(Modifiers(), newTermName("a"), TypeTree(), Apply(Ident(newTermName("f")), List(Literal(Constant(10)))))` |
+| `foo.call(1, 3)` | `Apply(Select(Ident(newTermName("foo")), newTermName("call")), List(Literal(Constant(1)), Literal(Constant(3))))` |
+| `bar.execute("mary", "lamb")` | `Apply(Select(Ident(newTermName("bar")), newTermName("execute")), List(Literal(Constant("mary")), Literal(Constant("lamb"))))` | 
+| `f1 + f2` | `Apply(Select(Ident(newTermName("f1")), newTermName("$plus")), List(Ident(newTermName("f2"))))` |
+| `(f1 + f2) dot weights` | `Apply(Select(Apply(Select(Ident(newTermName("f1")), newTermName("$plus")), List(Ident(newTermName("f2")))), newTermName("dot")), List(Ident(newTermName("weights"))))` |
 
+*Notes* 
+
+1. Operators are just functions, selected from the previous identifier. This is consistent with the way we define operators.
+2. One weird case is the `x :: xs` construction used to create a list. The `::` is really a function of `xs`. To handle this, this is translated to ```val x$1 = x; xs.$colon$colon(x$1)```. This is then parsed as a `Block` object containing a list of two statements: a val assignment followed by a function call.
+3. Note that as far as the AST is concerned, we don't distinguish between calling a function with a dot or with a space.
 
 
 
