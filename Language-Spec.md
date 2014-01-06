@@ -104,6 +104,23 @@ best = argmax conditioned @bruteForceMax
 Question: How could we observe a few smokes,cancer etc atoms? Use "so that"? 
 
 
+### Another MLN Example (annotation-heavy spec)
+
+```scala
+val persons = set('Anna, 'Bob)
+
+@hidden val smokes = persons ~> boolean
+@observed val friends= (persons, persons)~> boolean
+
+@model
+def mln={
+ @weight 1.0
+ val f1= friends('x, 'y) |=>(smokes('x)<=>smokes('y))
+ @weight 1.5
+ val f2= friends('x, 'y)
+}
+val best = argmax mln @Weights(0.1, 0.3)
+```
 ### Chunking Example
 ```haskell
 Words = Strings
