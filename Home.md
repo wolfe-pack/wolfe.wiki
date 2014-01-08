@@ -10,3 +10,4 @@ Welcome to the Scala PPL Codefest wiki!
 * [Trello Whiteboard](https://trello.com/b/IKoahVGl/frankenwolfe)
 * [[giter8]]
 * [[Scala AST reference]]
+* [Versioning scheme](http://semver.org/)
