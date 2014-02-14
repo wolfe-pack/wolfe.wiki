@@ -11,3 +11,4 @@ Welcome to the Scala PPL Codefest wiki!
 * [[giter8]]
 * [[Scala AST reference]]
 * [Versioning scheme](http://semver.org/)
+* [[Working with Macros]]
