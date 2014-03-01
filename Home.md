@@ -1,4 +1,4 @@
-Welcome to the Scala PPL Codefest wiki!
+Welcome to the wolfe wiki!
 
 * [[Venue]]
 * [[Accommodation]]
@@ -12,3 +12,4 @@ Welcome to the Scala PPL Codefest wiki!
 * [[Scala AST reference]]
 * [Versioning scheme](http://semver.org/)
 * [[Working with Macros]]
+* [[Factor Graph Generation from Scala Code]]
