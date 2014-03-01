@@ -112,6 +112,10 @@ final class PersonStructure extends Structure[Person] {
 }
 ```
 
+### Maps / Functions
+
+//todo
+
 ## Predicates to Assignments and Domain Restrictions
 
 Let's assume we have the case class sample space from above, and the following `argmax` macro call
