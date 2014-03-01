@@ -55,7 +55,8 @@ Roughly speaking, this sample space is mapped to the Structure class
 final class AtomicStructure extends Structure[Int] {
   val atomDom = Seq(1,2,3).toArray;
   val atomIndex = atomDom.zipWithIndex.toMap;
-  val node = mpGraph2.addNode(atomDom.length);
+  //mpGraph is a variable storing an MPGraph somewhere in scope.
+  val node = mpGraph.addNode(atomDom.length);
   private def updateValue(): scala.Unit = node.value = node.domain(node.setting);
   def value() = atomDom(node.value);
   def nodes() = Iterator(node);
@@ -69,6 +70,9 @@ final class AtomicStructure extends Structure[Int] {
     node.setting = MoreArrayOps.maxIndex(node.b);
     updateValue()
   };
+  //this method is not in the trait for covariance reasons, it's still essential and every structure
+  //needs it. Generally calls to methods in the Structure interface should be non-polymorphic anyway
+  //so the trait is really just there to give a guideline what needs to be implemented.
   final def observe(value: ml.wolfe.macros.TestIris.Observed): scala.Unit = {
     val index = atomIndex3(value);
     node.domain = Array(index);
