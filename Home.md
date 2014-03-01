@@ -1,5 +1,6 @@
 Welcome to the wolfe wiki!
 
+* [[Codefest 2013]]
 * [[Venue]]
 * [[Accommodation]]
 * [[Travel]]
