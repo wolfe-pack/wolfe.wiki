@@ -148,7 +148,9 @@ where `def atomicScoringFunctionDefinedElsewhere(name:String):Double` is a funct
 
 We proceed in the following steps
 1. Use a **structure matcher** to find all structures involved in the objective (in the finest possible granularity). Assuming that the root (case class) structure is called `root`, we could get the list of structures `List(root.name)`.   
+
 2. Use a structure matcher to replace expressions that refer to data fields with expressions that refer to values of the generated `Structure` object. For example, assume that the root structure is called `root`, then `person.name` is replaced by `root.name.value()`. Hence the objective becomes `atomicScoringFunctionDefinedElsewhere(root.name.value())`
+
 3. Iterate over all settings of the involved structures and call `atomicScoringFunctionDefinedElsewhere(root.name.value())` for each setting to get the score for this setting and create the score table of the factor.  
  
 
