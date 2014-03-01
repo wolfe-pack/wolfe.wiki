@@ -138,6 +138,8 @@ There is a vast set of todos on this: First, it currently cannot even deal with 
 ## Objective to Factors
 Akin to the sample space to node mapping, the objective to factor mapping traverses through the objective tree. However, currently we don't introduce an own generated class for each node in the objective tree. Instead we have one scala expression per node that generates the factors (but doesn't keep them in an object).
 
+### Atomic / Leaf Objectives
+
 The simplest conversion case arises when the objective (or, during traversal, a sub-objective) is atomic (i.e. a leaf) that cannot be further broken down. Assume again the Person sample space from above and the following objective
 ```scala
 (p:Person) => atomicScoringFunctionDefinedElsewhere(p)
