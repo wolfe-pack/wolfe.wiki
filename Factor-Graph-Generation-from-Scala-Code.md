@@ -142,6 +142,7 @@ The simplest conversion case arises when the objective (or, during traversal, a 
 ```scala
 (p:Person) => atomicScoringFunctionDefinedElsewhere(p)
 ```
-where `atomicScoringFunctionDefinedElsewhere` is a function defined somewhere we don't have access to its definition (or we have annotated with a special `Atomic` annotation to be implemented later). 
+where `def atomicScoringFunctionDefinedElsewhere(person:Person):Double` is a function defined somewhere we don't have access to its definition (or we have annotated with a special `Atomic` annotation to be implemented later). 
+
  
 
