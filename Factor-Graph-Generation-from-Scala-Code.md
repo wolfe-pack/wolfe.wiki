@@ -39,8 +39,9 @@ trait Structure[+T] {
    */
   def nextSetting()
 }
-
 ``` 
+Once we have converted our sample space into this format, we can run inference on the MPGraph (assuming we have added factors accordingly), call `setToArgmax` and then return `value()` to the client.
+
 
 We are considering the following types of spaces. 
 
