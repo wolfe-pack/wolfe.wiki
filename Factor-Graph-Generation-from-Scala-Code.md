@@ -95,6 +95,20 @@ We create the following Structure Class
 final class PersonStructure extends Structure[Person] {
   final class AtomicStructure1 extends Structure[String] { /* see AtomicStructure above ... */ }
   final class AtomicStructure2 extends Structure[Int] { ... }   
+  val name = new AtomicStructure1();
+  val age = new AtomicStructure2();
+  def fields: Iterator[Structure[Any]] = Iterator(x, y);
+  def value(): Person = new Person(name.value(), age.value());
+  def nodes(): Iterator[Node] = fields.flatMap(((x$1) => x$1.nodes()));
+  private var iterator: Iterator[Unit] = _;
+  def resetSetting(): scala.Unit = iterator = Structure.settingsIterator(List(x, y).reverse)();
+  def hasNextSetting = iterator.hasNext;
+  def nextSetting = iterator.next;
+  def setToArgmax(): scala.Unit = fields.foreach(((x$2) => x$2.setToArgmax()));
+  def observe(value: Person): scala.Unit = {
+    name.observe(value.name);
+    age.observe(value.age)
+  }
 }
 ```
 
