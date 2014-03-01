@@ -112,3 +112,24 @@ final class PersonStructure extends Structure[Person] {
 }
 ```
 
+## Predicates to Assignments and Domain Restrictions
+
+Let's assume we have the case class sample space from above, and the following `argmax` macro call
+```scala
+argmax(sampleSpace)(p => p.name == "Vivek")(obj)
+```
+We incorporate this predicate into the factor graph setup as follows. Most important for this step, and the objective part later, are **structure matchers**. Structure matchers are functions that take a tree and return the structure sub-object corresponding to the tree, if any. With such a matcher, and the `observe` methods we have on structure objects (not in the trait currently but in its implementations), incorporating this predicate is easy:
+```scala
+def matchStructure(tree:Tree):Option[Tree] = ???
+predicate match {
+  case q"$x == $value" => matchStructure(x) match {
+    case Some(structure) => addToCode(q"$structure.observe($value)") 
+    case _ => //return the predicate as is and just turn it into a deterministic factor
+  }
+}
+```  
+(Note that this is simplified code, the actual code looks a little different)
+
+
+
+
