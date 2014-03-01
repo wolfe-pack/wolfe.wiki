@@ -114,7 +114,7 @@ final class PersonStructure extends Structure[Person] {
 
 ### Maps / Functions
 
-//todo
+//implemented, but documentation missing
 
 ## Predicates to Assignments and Domain Restrictions
 
