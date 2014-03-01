@@ -82,3 +82,12 @@ final class AtomicStructure extends Structure[Int] {
 }
 ```
 
+### Case Class Sample Spaces 
+
+```scala
+case class Person(name:String,age:Int)
+val names = Seq("Vivek","Sameer")
+all(Person)(c(names,Range(0,100))
+```
+
+
