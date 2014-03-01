@@ -53,7 +53,27 @@ Seq(1,2,3)
 Roughly speaking, this sample space is mapped to the Structure class
 ```scala
 final class AtomicStructure extends Structure[Int] {
-
+  val atomDom = Seq(1,2,3).toArray;
+  val atomIndex = atomDom.zipWithIndex.toMap;
+  val node = mpGraph2.addNode(atomDom.length);
+  private def updateValue(): scala.Unit = node.value = node.domain(node.setting);
+  def value() = atomDom(node.value);
+  def nodes() = Iterator(node);
+  def resetSetting(): scala.Unit = node.setting = -1;
+  def hasNextSetting = node.setting.$less(node.dim.$minus(1));
+  def nextSetting() = {
+    node.setting.$plus$eq(1);
+    updateValue()
+  };
+  def setToArgmax(): scala.Unit = {
+    node.setting = MoreArrayOps.maxIndex(node.b);
+    updateValue()
+  };
+  final def observe(value: ml.wolfe.macros.TestIris.Observed): scala.Unit = {
+    val index = atomIndex3(value);
+    node.domain = Array(index);
+    node.dim = 1
+  }
 }
 ```
 
