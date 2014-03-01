@@ -140,11 +140,14 @@ Akin to the sample space to node mapping, the objective to factor mapping traver
 
 ### Atomic / Leaf Objectives
 
-The simplest conversion case arises when the objective (or, during traversal, a sub-objective) is atomic (i.e. a leaf) that cannot be further broken down. Assume again the Person sample space from above and the following objective
+The simplest conversion case arises when the objective (or, during traversal, a sub-objective) is atomic (i.e. a leaf) that cannot be further broken down. Assume again the Person sample space from above and the following right hand side of the objective
 ```scala
-(p:Person) => atomicScoringFunctionDefinedElsewhere(p)
+atomicScoringFunctionDefinedElsewhere(person.name)
 ```
-where `def atomicScoringFunctionDefinedElsewhere(person:Person):Double` is a function defined somewhere we don't have access to its definition (or we have annotated with a special `Atomic` annotation to be implemented later). 
+where `def atomicScoringFunctionDefinedElsewhere(name:String):Double` is a function defined somewhere we don't have access to its definition (or we have annotated with a special `Atomic` annotation to be implemented later). 
 
+We proceed in the following steps
+1. Find all structures 
+2. Use a **structure matcher** to replace expressions that refer to data fields with expressions that refer to values of the generated `Structure` object. For example, assume that the root structure is called `root`, then `person.name` is replaced by `root.name.value()`. Hence the objective becomes `atomicScoringFunctionDefinedElsewhere(root.name.value())`
  
 
