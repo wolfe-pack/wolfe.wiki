@@ -9,3 +9,4 @@ Welcome to the wolfe wiki!
 * [Versioning scheme](http://semver.org/)
 * [[Working with Macros]]
 * [[Factor Graph Generation from Scala Code]]
+* [[Logger Configuration]]
