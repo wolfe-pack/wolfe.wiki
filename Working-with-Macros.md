@@ -12,7 +12,16 @@ $Classpath$ is itself an Intellij macro for the classpath of the current project
 
 When you want to test the macro you need to put your code in the test tree. This is required because it macros need to be compiled in a different run than the code that uses the macro. Note that this is not necessary in client code that depends on the wolfe library.
 
-When you made changes to the macro implementation, but not to your test file that uses the macro, intellij won't recompile. I usually just make a small trivial change to the test file to ensure recompilation happens. 
+When you made changes to the macro implementation, but not to your test file that uses the macro, intellij won't recompile. I usually just make a small trivial change to the test file to ensure recompilation happens.
+
+### context.resetLocalAttrs is your friend
+Sometimes you find that your generated AST looks okay, but the scala compiler still throws cryptic error messages. In this cases calling
+
+```scala
+context.resetLocalAttrs(tree)
+```
+
+often helps.  
 
 ### Unit Tests with Macros
 
