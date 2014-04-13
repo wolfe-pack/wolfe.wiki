@@ -6,7 +6,8 @@ This will eventually go to moro!
 ```scala
 case class Data(arg1:Boolean, arg2:Boolean, out:Boolean)
 def space = all(Data)(bools x bools x bools)
-val training = Seq(Data(true,true,true), Data(true,false,false), Data(false,true,false)
+val training = Seq(Data(true,true,true), Data(true,false,false), Data(false,true,false))
+
 ```
 
 Data structure to represent a possible world...
