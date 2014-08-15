@@ -1,0 +1,17 @@
+| Tool                           | Functional | Discriminative | Language     |
+|--------------------------------+------------+----------------+--------------|
+| Wolfe                          | x          | x              | Scala        |
+| [[http://danroy.org/papers/church_GooManRoyBonTen-UAI-2008.pdf][Church]]                         | x          | -              | Scheme       |
+| [[http://research.microsoft.com/pubs/189021/LikelihoodsTACAS.pdf][Infer.NET Fun]]                  | x          | -              | F#           |
+| [[http://www.cs.tufts.edu/~nr/cs257/archive/avi-pfeffer/ibal-journal.pdf][IBAL]]                           | x          | -              | DSL          |
+| [[http://www.cs.tufts.edu/~nr/cs257/archive/avi-pfeffer/figaro.pdf][Figaro]]                         | -          | -              | Scala        |
+| [[http://people.cs.umass.edu/~mccallum/papers/factorie-nips09.pdf][FACTORIE]]                       | -          | x              | Scala        |
+| [[http://www.hlt.utdallas.edu/~vgogate/papers/uai11-b.pdf][Alchemy2]]                       | -          | x              | Markov Logic |
+| [[http://i.stanford.edu/hazy/papers/tuffy-vldb11.pdf][Tuffy]]                          | ?          | ?              | Markov Logic |
+| [[http://www.cs.berkeley.edu/~russell/papers/srl04-blog.pdf][Blog]]                           | -          | -              | DSL          |
+| [[http://www.cs.cmu.edu/afs/cs/project/jair/pub/volume15/sato01a.pdf][PRISM]]                          | -          | -              | Prolog       |
+| [[https://lirias.kuleuven.be/bitstream/123456789/369427/1/nips2012.pdf][ProbLog2]]                       | -          | -              | Prolog       |
+| [[http://www.jstatsoft.org/v35/i04/paper][PyMC 3]]                         | -          | -              | Python       |
+| Probabilistic Soft Logic (PSL) | -          | ?              | DSL          |
+|--------------------------------+------------+----------------+--------------|
+| [[http://www.panic-lab.rutgers.edu/users/kkonst/Papers_03_10_05/content.asp.pdf][BUGS]]                           | -          | -              | DSL          |
