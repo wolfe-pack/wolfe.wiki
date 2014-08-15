@@ -10,4 +10,5 @@ Welcome to the wolfe wiki!
 * [[Working with Macros]]
 * [[Factor Graph Generation from Scala Code]]
 * [[Logger Configuration]]
+* [[Related Tools]]
 * [[Tutorials]]
