@@ -43,5 +43,10 @@ I found it a little difficult to access (build-in) types from the macro universe
 val booleanSymbol = rootMirror.staticClass("scala.Boolean") 
 val booleanType = booleanSymbol.typeSignature 
 ```
+Another, possible better option is
+```scala
+val booleanType = c.typeOf[Boolean]
+```
+
 
 
