@@ -36,3 +36,12 @@ One challenge of working with Scala macros is the fact that for almost all code 
 * there is a `HasContext` trait that your code needs to mix-in or extend; this trait provides a `context` member.
 * at the macro implementation site you compose together HasContext traits to create whatever functionality you need. Be sure to set the type parameter of `HasContext` to the singleton type `context.type` based on the `context` object passed through the macro. Otherwise your macro code cannot combine trees from the `HasContext` object with trees generated elsewhere.   
 
+### Dealing with Type objects
+
+I found it a little difficult to access (build-in) types from the macro universe. One (probably unnecessarily complex) way is
+```scala
+val booleanSymbol = rootMirror.staticClass("scala.Boolean") 
+val booleanType = booleanSymbol.typeSignature 
+```
+
+
