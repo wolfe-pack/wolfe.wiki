@@ -5,7 +5,6 @@ case class World(smokes: Pred[Symbol], cancer: Pred[Symbol],
 implicit def persons = List('Anna, 'Bob)
 def worlds = all(World)
 
-@OutputFactorGraph
 def mln(world: World) = {
   import world._
   sum(persons) { p => 
