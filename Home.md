@@ -12,3 +12,4 @@ Welcome to the wolfe wiki!
 * [[Logger Configuration]]
 * [[Related Tools]]
 * [[Tutorials]]
+* [[Release Process]]
