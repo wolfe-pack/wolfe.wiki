@@ -10,5 +10,7 @@
   * This requires entering new coordinates (versions)
   * It would also require that you have credentials to upload to homeniscient. 
 
-Problems: Sometimes errors happen during publishing. Uploading again causes more problems. Need to remove artefacts from nexus (http://homeniscient.cs.ucl.ac.uk:8081/nexus/index.html#welcome).  
-
+Problems: 
+-------
+* Sometimes errors happen during publishing. Uploading again causes more problems. Need to remove artefacts from nexus (http://homeniscient.cs.ucl.ac.uk:8081/nexus/index.html#welcome).  
+* Uploading is really slow due to the example data. 
