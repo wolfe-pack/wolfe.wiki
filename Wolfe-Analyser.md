@@ -10,3 +10,7 @@
    * No recursion in user model
    * No class member methods on search space data structures (or not used in model).
    * So side effects (println etc.) in model
+
+Non-syntax:
+* Likely intractable models. Non factorizing factors. 
+
