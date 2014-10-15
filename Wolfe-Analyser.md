@@ -11,9 +11,10 @@
    * No class member methods on search space data structures (or not used in model).
    * So side effects (println etc.) in model
 
-Non-syntax:
+Non-syntax warnings:
 * Likely intractable models. Non factorizing factors.
   * your factor is connected to too many nodes! And it's custom made!
 * External library calls.  
+* It looks like your model should be in log-space, but it isn't. 
 
 
