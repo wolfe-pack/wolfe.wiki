@@ -13,3 +13,4 @@ Welcome to the wolfe wiki!
 * [[Related Tools]]
 * [[Tutorials]]
 * [[Release Process]]
+* [[Wolfe Analyser]]
