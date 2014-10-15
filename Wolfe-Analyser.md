@@ -1,0 +1,12 @@
+   * Only “def”, no “val”
+   * List operations
+      * length / size
+      * apply
+   * No hidden structure in sum domains
+   * Supported Special-case conditions
+      * structure = value
+      * forall(domain) {structure = value} //and nested version
+      * everything else is turned into factors and creates a big warning (factor restrictions apply)
+   * No recursion in user model
+   * No class member methods on search space data structures (or not used in model).
+   * So side effects (println etc.) in model
