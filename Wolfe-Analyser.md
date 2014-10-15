@@ -13,6 +13,7 @@
    * No class member methods on search space data structures (or not used in model).
    * So side effects (println etc.) in model
    * Custom-made potential checks: the signature of the annotated function needs to be consistent with the signature of the function in the annotation.
+   * search space is practically infinite and you haven't used inference.
 
 
 ## warnings:
