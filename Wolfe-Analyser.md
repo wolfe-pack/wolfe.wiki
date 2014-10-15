@@ -15,11 +15,10 @@
    * Custom-made potential checks: the signature of the annotated function needs to be consistent with the signature of the function in the annotation.
    * search space is practically infinite and you haven't used inference.
 
-
 ## warnings:
 * Likely intractable models. Non factorizing factors.
   * your factor is connected to too many nodes! And it's custom made!
 * External library calls.  
 * It looks like your model should be in log-space, but it isn't. 
-
+* too big search space (even on a single node)
 
