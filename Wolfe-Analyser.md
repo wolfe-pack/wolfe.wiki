@@ -12,5 +12,8 @@
    * So side effects (println etc.) in model
 
 Non-syntax:
-* Likely intractable models. Non factorizing factors. 
+* Likely intractable models. Non factorizing factors.
+  * your factor is connected to too many nodes! And it's custom made!
+* External library calls.  
+
 
