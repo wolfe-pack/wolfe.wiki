@@ -7,4 +7,4 @@
 |domain specific variable | domain.Var| `worlds.Var`
 |constant creation with implicit domains|value.toConst|`2.0.toConst`
 |create constants with creating anonymous domain|standard scala constructor for type, with Const postfix| `SeqConst(…), SetConst(…), Tuple2Const()`
-|term transformation functions|`lowercase|sigm(x), log(x)`
+|term transformation functions|lowercase|`sigm(x), log(x)`
