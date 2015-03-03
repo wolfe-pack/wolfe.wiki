@@ -1,7 +1,7 @@
 | Type | Rule | Examples
 | ------------- | ------------- | -------------- |
 | domains (val defs and constructors)  | Uppercase, plural  | `Doubles, Ints, Seqs(..), val Worlds = World.Values(…)`
-|term val defs | lowercase, singular | `val d = Double.Var`
+|term val defs | lowercase, singular | `val d = Doubles.Var`
 |domain specific term constant constructors| domain.Const(value)| `Worlds.Const(World(true,false))`
 |domain specific term constructors | domain.Term(…) | `Worlds.Term(x,y)`
 |domain specific variable | domain.Var| `Worlds.Var`
