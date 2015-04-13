@@ -1,6 +1,7 @@
 Welcome to the wolfe wiki!
 
 * [[Wolfe Naming Conventions]]
+* [[Wolfe Modelling Guidelines]]
 * [[Codefest 2013]]
 * [[Helpful Stuff]]
 * [[Language Spec]]
