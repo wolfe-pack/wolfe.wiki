@@ -1,0 +1,9 @@
+* Linear Algebra
+
+| Description                 | Wolfe      | Breeze     | Numpy    | Matlab   |
+|-----------------------------+------------+------------+----------+----------|
+| Element-wise multiplication | x :* y     | x :* y     | x * y    | x .* y   |
+| Dot product                 | x dot y    | x dot y    | dot(x,y) | dot(x,y) |
+| Matrix-vector product       | W*x        | W*x        | W*x      | W*x      |
+| Sigmoid                     | sigmoid(x) | sigmoid(x) | expit(x) |          |
+| Dropout                     | dropout(x) |            |          |          |
